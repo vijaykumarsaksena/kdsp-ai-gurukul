@@ -9,7 +9,6 @@
     :root {
       --saffron: #FF6B00;
       --saffron-light: #FF8C00;
-      --deep: #1A0A00;
       --bg: #0D0500;
       --card: #1E0E02;
       --card2: #2A1505;
@@ -20,497 +19,157 @@
       --red: #F44336;
       --blue: #2196F3;
     }
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Rajdhani', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* Background texture */
+    body { font-family: 'Rajdhani', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
     body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: 
-        radial-gradient(ellipse at 20% 20%, rgba(255,107,0,0.08) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 80%, rgba(255,179,71,0.05) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: 0;
+      content: ''; position: fixed; inset: 0;
+      background: radial-gradient(ellipse at 20% 20%, rgba(255,107,0,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(255,179,71,0.05) 0%, transparent 50%);
+      pointer-events: none; z-index: 0;
     }
 
-    /* Header */
-    header {
-      position: relative;
-      z-index: 10;
-      background: linear-gradient(135deg, var(--card) 0%, #2A1205 100%);
-      border-bottom: 2px solid var(--saffron);
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-      box-shadow: 0 4px 20px rgba(255,107,0,0.2);
+    /* AUTH */
+    .auth-overlay {
+      position: fixed; inset: 0; background: var(--bg); z-index: 999;
+      display: flex; align-items: center; justify-content: center; animation: fadeUp 0.4s ease;
     }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .auth-box {
+      background: var(--card); border: 1px solid rgba(255,107,0,0.3); border-radius: 20px;
+      padding: 40px 36px; width: 100%; max-width: 400px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6); position: relative;
     }
-
-    .logo-icon {
-      width: 40px;
-      height: 40px;
-      background: linear-gradient(135deg, var(--saffron), var(--gold));
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 0 15px rgba(255,107,0,0.4);
+    .auth-box::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--saffron), var(--gold)); border-radius: 20px 20px 0 0;
     }
-
-    .logo-text h1 {
-      font-family: 'Tiro Devanagari Hindi', serif;
-      font-size: 18px;
-      color: var(--gold);
-      line-height: 1.1;
+    .auth-logo { text-align: center; margin-bottom: 28px; }
+    .auth-logo-icon {
+      width: 60px; height: 60px; background: linear-gradient(135deg, var(--saffron), var(--gold));
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      font-size: 30px; margin: 0 auto 14px; box-shadow: 0 0 20px rgba(255,107,0,0.4);
     }
-
-    .logo-text p {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 2px;
-      text-transform: uppercase;
+    .auth-logo h2 { font-family: 'Tiro Devanagari Hindi', serif; font-size: 24px; color: var(--gold); }
+    .auth-logo p { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; }
+    .auth-tabs { display: flex; background: var(--card2); border-radius: 10px; padding: 4px; margin-bottom: 24px; gap: 4px; }
+    .auth-tab {
+      flex: 1; padding: 9px; text-align: center; border-radius: 8px; cursor: pointer;
+      font-size: 15px; font-weight: 600; color: var(--muted); transition: all 0.2s;
+      border: none; background: transparent; font-family: 'Rajdhani', sans-serif;
     }
-
+    .auth-tab.active { background: linear-gradient(135deg, var(--saffron), var(--saffron-light)); color: white; }
+    .auth-form { display: none; }
+    .auth-form.active { display: block; }
+    .auth-btn {
+      width: 100%; padding: 13px;
+      background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+      color: white; border: none; border-radius: 10px;
+      font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 700;
+      cursor: pointer; margin-top: 6px; transition: all 0.2s;
+      box-shadow: 0 4px 15px rgba(255,107,0,0.3);
+    }
+    .auth-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255,107,0,0.4); }
+    .auth-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 16px; line-height: 1.6; }
+    .auth-error {
+      background: rgba(244,67,54,0.1); border: 1px solid rgba(244,67,54,0.3);
+      border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--red);
+      margin-bottom: 14px; display: none;
+    }
     .kdsp-badge {
       background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(255,179,71,0.1));
-      border: 1px solid rgba(255,107,0,0.3);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 10px;
-      color: var(--saffron);
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+      border: 1px solid rgba(255,107,0,0.3); border-radius: 6px; padding: 3px 8px;
+      font-size: 10px; color: var(--saffron); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
     }
 
-    footer {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 20px;
-      color: var(--muted);
-      font-size: 12px;
-      border-top: 1px solid rgba(255,107,0,0.1);
-      margin-top: 16px;
+    /* HEADER */
+    header {
+      position: relative; z-index: 10;
+      background: linear-gradient(135deg, var(--card) 0%, #2A1205 100%);
+      border-bottom: 2px solid var(--saffron); padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; box-shadow: 0 4px 20px rgba(255,107,0,0.2);
     }
-
-    footer span { color: var(--saffron); font-weight: 600; }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .center-name {
-      text-align: right;
-    }
-
-    .center-name strong {
-      display: block;
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .center-name span {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .avatar {
-      width: 36px;
-      height: 36px;
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-icon {
+      width: 40px; height: 40px;
       background: linear-gradient(135deg, var(--saffron), var(--gold));
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      cursor: pointer;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; box-shadow: 0 0 15px rgba(255,107,0,0.4);
     }
-
-    /* Main layout */
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 24px 16px;
+    .logo-text h1 { font-family: 'Tiro Devanagari Hindi', serif; font-size: 18px; color: var(--gold); line-height: 1.1; }
+    .logo-text p { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .user-welcome strong { display: block; font-size: 14px; color: var(--text); text-align: right; }
+    .user-welcome span { font-size: 11px; color: var(--muted); }
+    .avatar { width: 36px; height: 36px; background: linear-gradient(135deg, var(--saffron), var(--gold)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .logout-btn {
+      background: transparent; border: 1px solid rgba(255,107,0,0.3); color: var(--muted);
+      padding: 5px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;
+      font-family: 'Rajdhani', sans-serif; font-weight: 600; transition: all 0.2s;
     }
+    .logout-btn:hover { border-color: var(--red); color: var(--red); }
 
-    /* Stats row */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 28px;
-      animation: fadeUp 0.5s ease both;
-    }
-
+    /* MAIN */
+    .container { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 28px; animation: fadeUp 0.5s ease both; }
     .stat-card {
-      background: var(--card);
-      border: 1px solid rgba(255,107,0,0.2);
-      border-radius: 14px;
-      padding: 18px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s, border-color 0.2s;
+      background: var(--card); border: 1px solid rgba(255,107,0,0.2);
+      border-radius: 14px; padding: 18px; position: relative; overflow: hidden; transition: transform 0.2s, border-color 0.2s;
     }
-
-    .stat-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--saffron);
-    }
-
-    .stat-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--saffron), var(--gold));
-    }
-
-    .stat-icon {
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
-
-    .stat-value {
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    /* Section title */
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-family: 'Tiro Devanagari Hindi', serif;
-      font-size: 20px;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Buttons */
-    .btn {
-      padding: 8px 18px;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
-      color: white;
-      box-shadow: 0 4px 12px rgba(255,107,0,0.3);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(255,107,0,0.4);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid rgba(255,107,0,0.3);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--saffron);
-      color: var(--saffron);
-    }
-
-    /* Two column layout */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      animation: fadeUp 0.5s 0.1s ease both;
-    }
-
-    /* Student table */
-    .table-card {
-      background: var(--card);
-      border: 1px solid rgba(255,107,0,0.15);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .table-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid rgba(255,107,0,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    thead th {
-      padding: 10px 16px;
-      text-align: left;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--muted);
-      border-bottom: 1px solid rgba(255,107,0,0.1);
-    }
-
-    tbody tr {
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-      transition: background 0.15s;
-    }
-
-    tbody tr:hover {
-      background: rgba(255,107,0,0.05);
-    }
-
-    tbody td {
-      padding: 12px 16px;
-      font-size: 14px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-    .badge-paid {
-      background: rgba(76,175,80,0.15);
-      color: var(--green);
-      border: 1px solid rgba(76,175,80,0.3);
-    }
-
-    .badge-unpaid {
-      background: rgba(244,67,54,0.15);
-      color: var(--red);
-      border: 1px solid rgba(244,67,54,0.3);
-    }
-
-    .badge-class {
-      background: rgba(33,150,243,0.15);
-      color: var(--blue);
-      border: 1px solid rgba(33,150,243,0.3);
-    }
-
-    /* Right panel */
-    .right-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .panel-card {
-      background: var(--card);
-      border: 1px solid rgba(255,107,0,0.15);
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    .panel-card h3 {
-      font-family: 'Tiro Devanagari Hindi', serif;
-      font-size: 16px;
-      color: var(--gold);
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255,107,0,0.15);
-    }
-
-    /* Add student form */
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--saffron); }
+    .stat-card::before { content: ''; position: absolute; top:0;left:0;right:0; height:3px; background: linear-gradient(90deg,var(--saffron),var(--gold)); }
+    .stat-icon { font-size: 24px; margin-bottom: 8px; }
+    .stat-value { font-size: 32px; font-weight: 700; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+    .section-title { font-family: 'Tiro Devanagari Hindi', serif; font-size: 20px; color: var(--gold); }
+    .btn { padding: 8px 18px; border-radius: 8px; border: none; cursor: pointer; font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 600; transition: all 0.2s; }
+    .btn-primary { background: linear-gradient(135deg,var(--saffron),var(--saffron-light)); color: white; box-shadow: 0 4px 12px rgba(255,107,0,0.3); }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; animation: fadeUp 0.5s 0.1s ease both; }
+    .table-card { background: var(--card); border: 1px solid rgba(255,107,0,0.15); border-radius: 14px; overflow: hidden; }
+    .table-header { padding: 16px 20px; border-bottom: 1px solid rgba(255,107,0,0.15); display: flex; align-items: center; justify-content: space-between; }
+    table { width: 100%; border-collapse: collapse; }
+    thead th { padding: 10px 16px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); border-bottom: 1px solid rgba(255,107,0,0.1); }
+    tbody tr { border-bottom: 1px solid rgba(255,255,255,0.04); transition: background 0.15s; }
+    tbody tr:hover { background: rgba(255,107,0,0.05); }
+    tbody td { padding: 12px 16px; font-size: 14px; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; }
+    .badge-paid { background: rgba(76,175,80,0.15); color: var(--green); border: 1px solid rgba(76,175,80,0.3); }
+    .badge-unpaid { background: rgba(244,67,54,0.15); color: var(--red); border: 1px solid rgba(244,67,54,0.3); }
+    .badge-class { background: rgba(33,150,243,0.15); color: var(--blue); border: 1px solid rgba(33,150,243,0.3); }
+    .right-panel { display: flex; flex-direction: column; gap: 16px; }
+    .panel-card { background: var(--card); border: 1px solid rgba(255,107,0,0.15); border-radius: 14px; padding: 20px; }
+    .panel-card h3 { font-family: 'Tiro Devanagari Hindi', serif; font-size: 16px; color: var(--gold); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,107,0,0.15); }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
     .form-group input, .form-group select {
-      width: 100%;
-      background: var(--card2);
-      border: 1px solid rgba(255,107,0,0.2);
-      border-radius: 8px;
-      padding: 9px 12px;
-      color: var(--text);
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 14px;
-      transition: border-color 0.2s;
-      outline: none;
+      width: 100%; background: var(--card2); border: 1px solid rgba(255,107,0,0.2);
+      border-radius: 8px; padding: 10px 14px; color: var(--text);
+      font-family: 'Rajdhani', sans-serif; font-size: 14px; transition: border-color 0.2s; outline: none;
     }
-
-    .form-group input:focus, .form-group select:focus {
-      border-color: var(--saffron);
-    }
-
-    .form-group select option {
-      background: var(--card2);
-    }
-
-    /* Fee reminder section */
-    .reminder-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-
-    .reminder-item:last-child {
-      border-bottom: none;
-    }
-
-    .reminder-name {
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .reminder-due {
-      font-size: 11px;
-      color: var(--red);
-      margin-top: 2px;
-    }
-
-    .btn-whatsapp {
-      background: #25D366;
-      color: white;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
-
-    .btn-whatsapp:hover {
-      background: #1ebe5a;
-      transform: scale(1.05);
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--card2);
-      border: 1px solid var(--saffron);
-      border-radius: 10px;
-      padding: 14px 20px;
-      font-size: 14px;
-      color: var(--text);
-      z-index: 1000;
-      transform: translateY(100px);
-      opacity: 0;
-      transition: all 0.3s ease;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-    }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    /* Search */
-    .search-box {
-      background: var(--card2);
-      border: 1px solid rgba(255,107,0,0.2);
-      border-radius: 8px;
-      padding: 8px 14px;
-      color: var(--text);
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 14px;
-      width: 180px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .search-box:focus {
-      border-color: var(--saffron);
-    }
-
-    /* Attendance dots */
-    .att-dots {
-      display: flex;
-      gap: 3px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-
+    .form-group input:focus, .form-group select:focus { border-color: var(--saffron); }
+    .form-group select option { background: var(--card2); }
+    .search-box { background: var(--card2); border: 1px solid rgba(255,107,0,0.2); border-radius: 8px; padding: 8px 14px; color: var(--text); font-family: 'Rajdhani', sans-serif; font-size: 14px; width: 180px; outline: none; transition: border-color 0.2s; }
+    .search-box:focus { border-color: var(--saffron); }
+    .reminder-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .reminder-item:last-child { border-bottom: none; }
+    .reminder-name { font-size: 14px; font-weight: 600; }
+    .reminder-due { font-size: 11px; color: var(--red); margin-top: 2px; }
+    .btn-whatsapp { background: #25D366; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.2s; white-space: nowrap; }
+    .btn-whatsapp:hover { background: #1ebe5a; transform: scale(1.05); }
+    .att-dots { display: flex; gap: 3px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
     .dot-p { background: var(--green); }
     .dot-a { background: var(--red); }
-
-    /* Animations */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Mobile responsive */
-    @media (max-width: 768px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--card2); border: 1px solid var(--saffron); border-radius: 10px; padding: 14px 20px; font-size: 14px; color: var(--text); z-index: 1000; transform: translateY(100px); opacity: 0; transition: all 0.3s ease; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    footer { position: relative; z-index: 1; text-align: center; padding: 20px; color: var(--muted); font-size: 12px; border-top: 1px solid rgba(255,107,0,0.1); margin-top: 16px; }
+    footer span { color: var(--saffron); font-weight: 600; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:768px) {
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
       .two-col { grid-template-columns: 1fr; }
       .search-box { width: 120px; }
+      .auth-box { margin: 16px; padding: 28px 20px; }
     }
-
-    /* Scrollbar */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 3px; }
@@ -518,6 +177,61 @@
 </head>
 <body>
 
+<!-- AUTH OVERLAY -->
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🎓</div>
+      <h2>AI Gurukul <span class="kdsp-badge" style="font-size:11px;vertical-align:middle">KDSP</span></h2>
+      <p>Kashyap Digital Solutions · Begusarai</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login')">🔐 Login</button>
+      <button class="auth-tab" onclick="switchTab('signup')">✨ New Account</button>
+    </div>
+    <div class="auth-error" id="authError"></div>
+
+    <!-- Login -->
+    <div class="auth-form active" id="loginForm">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="text" id="loginEmail" placeholder="आपका email लिखें">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••">
+      </div>
+      <button class="auth-btn" onclick="doLogin()">🔐 Login करें</button>
+      <p class="auth-note">
+        Demo के लिए: <strong style="color:var(--gold)">demo@gurukul.com</strong> / <strong style="color:var(--gold)">demo123</strong>
+      </p>
+    </div>
+
+    <!-- Signup -->
+    <div class="auth-form" id="signupForm">
+      <div class="form-group">
+        <label>Coaching Center का नाम</label>
+        <input type="text" id="signupCenter" placeholder="जैसे: Sharma Classes">
+      </div>
+      <div class="form-group">
+        <label>आपका नाम</label>
+        <input type="text" id="signupName" placeholder="जैसे: Ramesh Sharma">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="signupEmail" placeholder="आपका email">
+      </div>
+      <div class="form-group">
+        <label>Password (कम से कम 6 अक्षर)</label>
+        <input type="password" id="signupPass" placeholder="••••••••">
+      </div>
+      <button class="auth-btn" onclick="doSignup()">✨ Account बनाएं — बिल्कुल Free!</button>
+      <p class="auth-note">Account बनाना पूरी तरह free है। कोई credit card नहीं चाहिए।</p>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
 <header>
   <div class="logo">
     <div class="logo-icon">🎓</div>
@@ -527,17 +241,17 @@
     </div>
   </div>
   <div class="header-right">
-    <div class="center-name">
-      <strong>Sharma Classes</strong>
-      <span>Begusarai, Bihar</span>
+    <div class="user-welcome">
+      <strong id="headerCenterName">—</strong>
+      <span id="headerUserName">—</span>
     </div>
     <div class="avatar">👨‍🏫</div>
+    <button class="logout-btn" onclick="doLogout()">🚪 Logout</button>
   </div>
 </header>
 
+<!-- DASHBOARD -->
 <div class="container">
-
-  <!-- Stats -->
   <div class="stats-grid">
     <div class="stat-card">
       <div class="stat-icon">👨‍🎓</div>
@@ -546,64 +260,51 @@
     </div>
     <div class="stat-card">
       <div class="stat-icon">✅</div>
-      <div class="stat-value" id="feePaid" style="color: var(--green)">0</div>
+      <div class="stat-value" id="feePaid" style="color:var(--green)">0</div>
       <div class="stat-label">Fee जमा</div>
     </div>
     <div class="stat-card">
       <div class="stat-icon">⏳</div>
-      <div class="stat-value" id="feePending" style="color: var(--red)">0</div>
+      <div class="stat-value" id="feePending" style="color:var(--red)">0</div>
       <div class="stat-label">Fee बाकी</div>
     </div>
     <div class="stat-card">
       <div class="stat-icon">💰</div>
-      <div class="stat-value" id="totalRevenue" style="font-size:20px; padding-top:6px">₹0</div>
+      <div class="stat-value" id="totalRevenue" style="font-size:20px;padding-top:6px">₹0</div>
       <div class="stat-label">इस महीने</div>
     </div>
   </div>
 
-  <!-- Two column -->
   <div class="two-col">
-
-    <!-- Student Table -->
     <div class="table-card">
       <div class="table-header">
         <span class="section-title">📋 छात्र सूची</span>
         <input type="text" class="search-box" placeholder="🔍 नाम खोजें..." oninput="filterStudents(this.value)">
       </div>
-      <div style="overflow-x:auto; max-height: 420px; overflow-y: auto;">
+      <div style="overflow-x:auto;max-height:420px;overflow-y:auto;">
         <table>
           <thead>
             <tr>
-              <th>नाम</th>
-              <th>Class</th>
-              <th>Fee</th>
-              <th>उपस्थिति</th>
+              <th>नाम</th><th>Class</th><th>Fee</th><th>उपस्थिति</th>
             </tr>
           </thead>
-          <tbody id="studentTableBody">
-          </tbody>
+          <tbody id="studentTableBody"></tbody>
         </table>
       </div>
     </div>
 
-    <!-- Right panel -->
     <div class="right-panel">
-
-      <!-- Add Student -->
       <div class="panel-card">
         <h3>➕ नया छात्र जोड़ें</h3>
         <div class="form-group">
           <label>छात्र का नाम</label>
           <input type="text" id="newName" placeholder="जैसे: Rahul Kumar">
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
           <div class="form-group">
             <label>Class</label>
             <select id="newClass">
-              <option>Class 9</option>
-              <option>Class 10</option>
-              <option>Class 11</option>
-              <option>Class 12</option>
+              <option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option>
             </select>
           </div>
           <div class="form-group">
@@ -618,132 +319,178 @@
             <option value="unpaid">⏳ बाकी है</option>
           </select>
         </div>
-        <button class="btn btn-primary" onclick="addStudent()" style="width:100%; margin-top:4px">
-          ✅ छात्र जोड़ें
-        </button>
+        <button class="btn btn-primary" onclick="addStudent()" style="width:100%;margin-top:4px">✅ छात्र जोड़ें</button>
       </div>
 
-      <!-- Fee Reminders -->
       <div class="panel-card">
         <h3>📲 Fee Reminder भेजें</h3>
         <div id="reminderList">
-          <p style="color: var(--muted); font-size:13px; text-align:center; padding: 20px 0">
-            जिन छात्रों की fee बाकी है, वे यहाँ दिखेंगे
-          </p>
+          <p style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0">जिन छात्रों की fee बाकी है, वे यहाँ दिखेंगे</p>
         </div>
       </div>
-
     </div>
   </div>
-
 </div>
 
-<!-- Toast -->
 <div class="toast" id="toast"></div>
-
-<script>
-  // Sample data
-  let students = [
-    { id: 1, name: "Rahul Kumar", cls: "Class 10", fee: 1500, status: "paid", att: [1,1,1,0,1] },
-    { id: 2, name: "Priya Sharma", cls: "Class 12", fee: 2000, status: "unpaid", att: [1,0,1,1,1] },
-    { id: 3, name: "Amit Singh", cls: "Class 9", fee: 1200, status: "paid", att: [1,1,0,1,1] },
-    { id: 4, name: "Pooja Devi", cls: "Class 11", fee: 1800, status: "unpaid", att: [0,1,1,1,0] },
-    { id: 5, name: "Vikash Yadav", cls: "Class 10", fee: 1500, status: "paid", att: [1,1,1,1,1] },
-  ];
-
-  let nextId = 6;
-
-  function render(list) {
-    const tbody = document.getElementById('studentTableBody');
-    tbody.innerHTML = '';
-    list.forEach(s => {
-      const attDots = s.att.map(a => `<div class="dot ${a ? 'dot-p' : 'dot-a'}"></div>`).join('');
-      tbody.innerHTML += `
-        <tr>
-          <td style="font-weight:600">${s.name}</td>
-          <td><span class="badge badge-class">${s.cls}</span></td>
-          <td>
-            <span class="badge ${s.status === 'paid' ? 'badge-paid' : 'badge-unpaid'}">
-              ${s.status === 'paid' ? '✅ जमा' : '⏳ बाकी'}
-            </span>
-          </td>
-          <td><div class="att-dots">${attDots}</div></td>
-        </tr>`;
-    });
-    updateStats();
-    updateReminders();
-  }
-
-  function updateStats() {
-    const total = students.length;
-    const paid = students.filter(s => s.status === 'paid').length;
-    const unpaid = total - paid;
-    const revenue = students.filter(s => s.status === 'paid').reduce((sum, s) => sum + s.fee, 0);
-    document.getElementById('totalStudents').textContent = total;
-    document.getElementById('feePaid').textContent = paid;
-    document.getElementById('feePending').textContent = unpaid;
-    document.getElementById('totalRevenue').textContent = '₹' + revenue.toLocaleString('hi-IN');
-  }
-
-  function updateReminders() {
-    const unpaid = students.filter(s => s.status === 'unpaid');
-    const list = document.getElementById('reminderList');
-    if (unpaid.length === 0) {
-      list.innerHTML = '<p style="color: var(--green); font-size:13px; text-align:center; padding: 20px 0">🎉 सभी की fee जमा है!</p>';
-      return;
-    }
-    list.innerHTML = unpaid.map(s => `
-      <div class="reminder-item">
-        <div>
-          <div class="reminder-name">${s.name}</div>
-          <div class="reminder-due">₹${s.fee.toLocaleString('hi-IN')} बाकी है</div>
-        </div>
-        <button class="btn-whatsapp" onclick="sendWhatsApp('${s.name}', ${s.fee})">
-          📲 WhatsApp
-        </button>
-      </div>`).join('');
-  }
-
-  function addStudent() {
-    const name = document.getElementById('newName').value.trim();
-    const cls = document.getElementById('newClass').value;
-    const fee = parseInt(document.getElementById('newFee').value) || 1500;
-    const status = document.getElementById('newFeeStatus').value;
-
-    if (!name) { showToast('⚠️ छात्र का नाम लिखें!'); return; }
-
-    students.push({ id: nextId++, name, cls, fee, status, att: [1,1,1,1,1] });
-    document.getElementById('newName').value = '';
-    document.getElementById('newFee').value = '';
-    render(students);
-    showToast(`✅ ${name} को जोड़ा गया!`);
-  }
-
-  function filterStudents(query) {
-    const filtered = students.filter(s => s.name.toLowerCase().includes(query.toLowerCase()));
-    render(filtered);
-  }
-
-  function sendWhatsApp(name, fee) {
-    const msg = encodeURIComponent(`नमस्ते! 🙏\n\n${name} जी, आपकी Sharma Classes की fee ₹${fee} अभी बाकी है।\n\nकृपया जल्द जमा करें।\n\nधन्यवाद 🙏\n— Sharma Classes, Begusarai`);
-    window.open(`https://wa.me/?text=${msg}`, '_blank');
-    showToast(`📲 ${name} को WhatsApp message भेजा!`);
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
-  }
-
-  // Initial render
-  render(students);
-</script>
 
 <footer>
   🎓 <span>KDSP AI Gurukul</span> — Kashyap Digital Solutions Platform &nbsp;|&nbsp; Begusarai, Bihar &nbsp;|&nbsp; Vijay Kumar Saksena द्वारा निर्मित
 </footer>
 
+<script>
+  const DEMO = { email:'demo@gurukul.com', pass:'demo123', center:'Demo Classes', name:'Demo User' };
+
+  function getUsers() { try { return JSON.parse(localStorage.getItem('gurukul_users')||'[]'); } catch { return []; } }
+  function saveUsers(u) { localStorage.setItem('gurukul_users', JSON.stringify(u)); }
+  function getSession() { try { return JSON.parse(localStorage.getItem('gurukul_session')||'null'); } catch { return null; } }
+  function saveSession(s) { localStorage.setItem('gurukul_session', JSON.stringify(s)); }
+
+  function switchTab(tab) {
+    document.getElementById('loginForm').classList.toggle('active', tab==='login');
+    document.getElementById('signupForm').classList.toggle('active', tab==='signup');
+    document.querySelectorAll('.auth-tab').forEach((t,i) => t.classList.toggle('active', (i===0&&tab==='login')||(i===1&&tab==='signup')));
+    hideError();
+  }
+
+  function showError(msg) { const el=document.getElementById('authError'); el.textContent=msg; el.style.display='block'; }
+  function hideError() { document.getElementById('authError').style.display='none'; }
+
+  function doLogin() {
+    const email=document.getElementById('loginEmail').value.trim();
+    const pass=document.getElementById('loginPass').value;
+    hideError();
+    if (!email||!pass) { showError('⚠️ Email और Password दोनों लिखें!'); return; }
+    if (email===DEMO.email && pass===DEMO.pass) { saveSession({email:DEMO.email,center:DEMO.center,name:DEMO.name}); loadDashboard(); return; }
+    const user=getUsers().find(u=>u.email===email&&u.pass===pass);
+    if (user) { saveSession({email:user.email,center:user.center,name:user.name}); loadDashboard(); }
+    else showError('❌ Email या Password गलत है!');
+  }
+
+  function doSignup() {
+    const center=document.getElementById('signupCenter').value.trim();
+    const name=document.getElementById('signupName').value.trim();
+    const email=document.getElementById('signupEmail').value.trim();
+    const pass=document.getElementById('signupPass').value;
+    hideError();
+    if (!center||!name||!email||!pass) { showError('⚠️ सभी जानकारी भरें!'); return; }
+    if (pass.length<6) { showError('⚠️ Password कम से कम 6 अक्षर का होना चाहिए!'); return; }
+    if (!email.includes('@')) { showError('⚠️ सही Email लिखें!'); return; }
+    const users=getUsers();
+    if (users.find(u=>u.email===email)) { showError('⚠️ यह Email पहले से registered है!'); return; }
+    users.push({email,pass,center,name});
+    saveUsers(users);
+    saveSession({email,center,name});
+    loadDashboard();
+    showToast('🎉 स्वागत है '+name+' जी! Account बन गया!');
+  }
+
+  function doLogout() {
+    localStorage.removeItem('gurukul_session');
+    document.getElementById('authOverlay').style.display='flex';
+    showToast('👋 Logout हो गए!');
+  }
+
+  let students=[], nextId=1;
+
+  function loadDashboard() {
+    const s=getSession(); if (!s) return;
+    document.getElementById('authOverlay').style.display='none';
+    document.getElementById('headerCenterName').textContent=s.center;
+    document.getElementById('headerUserName').textContent=s.name;
+    const key='students_'+s.email;
+    try {
+      const saved=JSON.parse(localStorage.getItem(key)||'null');
+      if (saved) { students=saved; nextId=Math.max(...students.map(x=>x.id),0)+1; }
+      else if (s.email===DEMO.email) {
+        students=[
+          {id:1,name:"Rahul Kumar",cls:"Class 10",fee:1500,status:"paid",att:[1,1,1,0,1]},
+          {id:2,name:"Priya Sharma",cls:"Class 12",fee:2000,status:"unpaid",att:[1,0,1,1,1]},
+          {id:3,name:"Amit Singh",cls:"Class 9",fee:1200,status:"paid",att:[1,1,0,1,1]},
+          {id:4,name:"Pooja Devi",cls:"Class 11",fee:1800,status:"unpaid",att:[0,1,1,1,0]},
+          {id:5,name:"Vikash Yadav",cls:"Class 10",fee:1500,status:"paid",att:[1,1,1,1,1]},
+        ]; nextId=6;
+      } else { students=[]; nextId=1; }
+    } catch { students=[]; nextId=1; }
+    render(students);
+  }
+
+  function saveStudents() {
+    const s=getSession(); if (!s) return;
+    localStorage.setItem('students_'+s.email, JSON.stringify(students));
+  }
+
+  function render(list) {
+    const tbody=document.getElementById('studentTableBody');
+    tbody.innerHTML='';
+    if (list.length===0) {
+      tbody.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:30px">कोई छात्र नहीं मिला</td></tr>';
+    } else {
+      list.forEach(s=>{
+        const dots=s.att.map(a=>`<div class="dot ${a?'dot-p':'dot-a'}"></div>`).join('');
+        tbody.innerHTML+=`<tr>
+          <td style="font-weight:600">${s.name}</td>
+          <td><span class="badge badge-class">${s.cls}</span></td>
+          <td><span class="badge ${s.status==='paid'?'badge-paid':'badge-unpaid'}">${s.status==='paid'?'✅ जमा':'⏳ बाकी'}</span></td>
+          <td><div class="att-dots">${dots}</div></td>
+        </tr>`;
+      });
+    }
+    updateStats(); updateReminders();
+  }
+
+  function updateStats() {
+    const total=students.length, paid=students.filter(s=>s.status==='paid').length;
+    const rev=students.filter(s=>s.status==='paid').reduce((sum,s)=>sum+s.fee,0);
+    document.getElementById('totalStudents').textContent=total;
+    document.getElementById('feePaid').textContent=paid;
+    document.getElementById('feePending').textContent=total-paid;
+    document.getElementById('totalRevenue').textContent='₹'+rev.toLocaleString('hi-IN');
+  }
+
+  function updateReminders() {
+    const s=getSession(), center=s?s.center:'Coaching Center';
+    const unpaid=students.filter(s=>s.status==='unpaid');
+    const list=document.getElementById('reminderList');
+    if (unpaid.length===0) { list.innerHTML='<p style="color:var(--green);font-size:13px;text-align:center;padding:20px 0">🎉 सभी की fee जमा है!</p>'; return; }
+    list.innerHTML=unpaid.map(s=>`
+      <div class="reminder-item">
+        <div>
+          <div class="reminder-name">${s.name}</div>
+          <div class="reminder-due">₹${s.fee.toLocaleString('hi-IN')} बाकी है</div>
+        </div>
+        <button class="btn-whatsapp" onclick="sendWA('${s.name}',${s.fee},'${center}')">📲 WhatsApp</button>
+      </div>`).join('');
+  }
+
+  function addStudent() {
+    const name=document.getElementById('newName').value.trim();
+    const cls=document.getElementById('newClass').value;
+    const fee=parseInt(document.getElementById('newFee').value)||1500;
+    const status=document.getElementById('newFeeStatus').value;
+    if (!name) { showToast('⚠️ छात्र का नाम लिखें!'); return; }
+    students.push({id:nextId++,name,cls,fee,status,att:[1,1,1,1,1]});
+    document.getElementById('newName').value='';
+    document.getElementById('newFee').value='';
+    saveStudents(); render(students);
+    showToast('✅ '+name+' को जोड़ा गया!');
+  }
+
+  function filterStudents(q) { render(students.filter(s=>s.name.toLowerCase().includes(q.toLowerCase()))); }
+
+  function sendWA(name,fee,center) {
+    const msg=encodeURIComponent('नमस्ते! 🙏\n\n'+name+' जी, आपकी '+center+' की fee ₹'+fee+' अभी बाकी है।\n\nकृपया जल्द जमा करें।\n\nधन्यवाद 🙏\n— '+center);
+    window.open('https://wa.me/?text='+msg,'_blank');
+    showToast('📲 '+name+' को WhatsApp message भेजा!');
+  }
+
+  function showToast(msg) {
+    const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),3000);
+  }
+
+  window.onload=()=>{ const s=getSession(); if(s) loadDashboard(); };
+  document.addEventListener('keydown',e=>{ if(e.key==='Enter'){ if(document.getElementById('loginForm').classList.contains('active')) doLogin(); else doSignup(); } });
+</script>
 </body>
 </html>
